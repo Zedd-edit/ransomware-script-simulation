@@ -21,7 +21,7 @@ Este documento complementa os scripts de simulacao deste repositorio. O objetivo
 3. **Persistencia** - reinicia com o sistema.
 4. **Coleta e exfiltracao** - grava em arquivo e envia por e-mail, HTTP ou C2.
 
-No nosso exercicio, o ransomware fica limitado a `testefiles/` e o keylogger e visivel e local - justamente para mostrar as etapas sem criar risco real.
+No nosso exercicio, o ransomware fica limitado a `testefiles/` (projeto MALWARE) e o keylogger e visivel e local (projeto KEYLLOGER-teste) - justamente para mostrar as etapas sem criar risco real.
 
 ## 2. Defesa contra ransomware
 
@@ -136,8 +136,8 @@ Tecnologia sozinha nao resolve. Pessoas sao alvo e tambem a primeira linha de de
 
 | Tatica | Tecnica | ID | No projeto | Como detectar |
 |---|---|---|---|---|
-| Impact | Data Encrypted for Impact | T1486 | `ransomware.py` | Criacao em massa de `.enc`, nota de resgate, canary files |
-| Collection | Input Capture: Keylogging | T1056.001 | `keylogger.py` | Hooks de teclado, EDR, processos suspeitos |
+| Impact | Data Encrypted for Impact | T1486 | `ransomware.py` (projeto MALWARE) | Criacao em massa de `.enc`, nota de resgate, canary files |
+| Collection | Input Capture: Keylogging | T1056.001 | `keylogger.py` (projeto KEYLLOGER-teste) | Hooks de teclado, EDR, processos suspeitos |
 | Exfiltration | Exfiltration Over C2 Channel | T1041 | Nao implementado (por etica) | Trafego de saida anomalo, firewall de egress |
 | Exfiltration | Exfiltration Over Alternative Protocol | T1048 | Nao implementado (por etica) | SMTP/DNS incomuns a partir de estacoes |
 | Persistence | Boot or Logon Autostart Execution | T1547 | Nao implementado | Autoruns, monitoramento de registro |

@@ -1,16 +1,16 @@
-# Simulação de Ransomware e Keylogger em Python
+# Simulação de Ransomware em Python (com reflexão sobre defesa)
 
 > ⚠️ **Projeto exclusivamente educacional.**
 > Os scripts deste repositório foram criados para um desafio de cibersegurança e rodam apenas em ambiente controlado, sobre arquivos de teste. Não há persistência, propagação, ofuscação, evasão ou envio de dados pela rede. **Usar estas técnicas contra sistemas de terceiros é crime** (no Brasil, entre outras normas, a Lei nº 12.737/2012). O objetivo é entender o ataque para construir defesas melhores.
 
 ## 📌 Sobre o projeto
 
-Este repositório reúne a entrega de um desafio prático com três partes:
+Este repositório reúne a parte de **ransomware simulado** e a **reflexão sobre defesa** de um desafio prático de cibersegurança. A parte de keylogger foi separada em um projeto próprio, na pasta irmã `KEYLLOGER-teste` (adicione aqui o link do repositório quando publicar).
 
 | Parte | Entrega | Onde está |
 |---|---|---|
 | 1 | Ransomware simulado (criptografa, descriptografa e gera nota de resgate) | [`ransomware.py`](ransomware.py) |
-| 2 | Keylogger simulado (captura de teclas em `.txt`, de forma visível e local) | [`keylogger.py`](keylogger.py) |
+| 2 | Keylogger simulado (captura de teclas visível e local) | projeto separado `KEYLLOGER-teste` |
 | 3 | Reflexão sobre defesa e prevenção | [`docs/defesa.md`](docs/defesa.md) |
 
 ## 🎯 Objetivos de aprendizagem
@@ -26,7 +26,6 @@ Este repositório reúne a entrega de um desafio prático com três partes:
 ```text
 .
 ├── ransomware.py          # criptografa e descriptografa os arquivos de teste
-├── keylogger.py           # captura de teclas visível, local e temporária
 ├── testefiles/            # sandbox do exercício
 │   ├── senhas.txt
 │   └── arquivosconfidenciais/
@@ -66,7 +65,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 🔐 Parte 1 — Ransomware simulado
+## 🔐 Ransomware simulado
 
 ### Como funciona
 
@@ -123,49 +122,7 @@ python ransomware.py --decrypt
 
 > Em um cenário real não haveria chave local: a recuperação dependeria de backup. É exatamente por isso que backup offline é a defesa mais importante contra ransomware.
 
-## ⌨️ Parte 2 — Keylogger simulado
-
-### O que o script faz
-
-- Usa a biblioteca `pynput` para escutar o teclado globalmente **enquanto o script está em execução**;
-- Mostra cada tecla no console (transparência total);
-- Grava em `logs/keys_demo.txt` com data e hora;
-- Encerra sozinho após 30 segundos (`--duration` para mudar) ou com **F12** / **Ctrl+C**.
-
-### O que foi intencionalmente deixado de fora
-
-O enunciado citava "torná-lo mais furtivo" e "envio automático por e-mail". Essas duas partes **não foram implementadas**:
-
-- furtividade + exfiltração transformam um exercício em malware funcional, com risco real de uso indevido;
-- o valor de aprendizagem está em entender o mecanismo de captura — e o documento [`docs/defesa.md`](docs/defesa.md) explica como a furtividade e o envio por e-mail são **detectados e bloqueados** (hooks de teclado, firewall de saída, bloqueio de SMTP direto, EDR comportamental).
-
-A versão entregue é deliberadamente **visível, local e temporária**, mantendo o objetivo didático.
-
-### Executando
-
-```bash
-python keylogger.py
-```
-
-Ou com duração personalizada:
-
-```bash
-python keylogger.py --duration 15
-```
-
-Saída esperada:
-
-```text
-  capturado: o
-  capturado: l
-  capturado: a
-  capturado: [space]
-  capturado: [enter]
-...
-[i] Sessao encerrada. Registros em: ...\logs\keys_demo.txt
-```
-
-## 🛡️ Parte 3 — Reflexão sobre defesa
+## 🛡️ Reflexão sobre defesa
 
 O documento [`docs/defesa.md`](docs/defesa.md) cobre:
 
@@ -189,8 +146,8 @@ Sugestão de registros para a pasta `images/`:
 | `02-ransomware-execucao.png` | saída do `ransomware.py` |
 | `03-ransomware-nota.png` | conteúdo do `LEIA_ISSO.txt` |
 | `04-ransomware-restaurado.png` | saída do `ransomware.py --decrypt` |
-| `05-keylogger-execucao.png` | console capturando teclas |
-| `06-keylogger-log.png` | arquivo `keys_demo.txt` |
+
+> As capturas do keylogger ficam em `../KEYLLOGER-teste/images/`.
 
 ## 🧪 Resultados dos testes
 
@@ -200,23 +157,19 @@ Sugestão de registros para a pasta `images/`:
 | Criação da nota de resgate | ✅ |
 | Descriptografia e restauração dos nomes originais | ✅ 5/5 |
 | Remoção da nota após a restauração | ✅ |
-| Keylogger inicia, grava cabeçalho no log e encerra | ✅ |
-| Formatação de teclas especiais (`[space]`, `[enter]`) e parada com F12 | ✅ |
 
-> Execute os scripts na sua máquina e adicione suas próprias capturas de tela em `images/`.
+> Execute o script na sua máquina e adicione suas próprias capturas de tela em `images/`.
 
 ## 🚀 Publicando no GitHub
 
+O repositório já está inicializado e com commit na branch `main`. Falta apenas apontar o remoto e enviar:
+
 ```bash
-git init
-git add .
-git commit -m "Desafio de cibersegurança: simulação de ransomware e keylogger"
-git branch -M main
 git remote add origin https://github.com/SEU-USUARIO/SEU-REPO.git
 git push -u origin main
 ```
 
-O `.gitignore` já exclui a chave local (`key.key`), os logs e os artefatos `.enc`, mantendo o repositório limpo e seguro.
+O `.gitignore` já exclui a chave local (`key.key`) e os artefatos `.enc`, mantendo o repositório limpo e seguro.
 
 ## ⚖️ Ética e legalidade
 
@@ -232,4 +185,3 @@ O `.gitignore` já exclui a chave local (`key.key`), os logs e os artefatos `.en
 - [CISA — StopRansomware](https://www.cisa.gov/stopransomware)
 - [No More Ransom](https://www.nomoreransom.org/)
 - [Documentação do pacote cryptography](https://cryptography.io/)
-- [Documentação do pynput](https://pynput.readthedocs.io/)

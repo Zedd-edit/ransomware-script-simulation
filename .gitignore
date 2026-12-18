@@ -9,7 +9,6 @@ __pycache__/
 
 # Artefatos da simulacao (nao versionar)
 key.key
-logs/
 testefiles/*.enc
 testefiles/**/*.enc
 testefiles/LEIA_ISSO.txt
