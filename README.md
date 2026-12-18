@@ -120,56 +120,7 @@ python ransomware.py --decrypt
 [+] 5 de 5 arquivo(s) restaurado(s).
 ```
 
-> Em um cenário real não haveria chave local: a recuperação dependeria de backup. É exatamente por isso que backup offline é a defesa mais importante contra ransomware.
 
-## 🛡️ Reflexão sobre defesa
-
-O documento [`docs/defesa.md`](docs/defesa.md) cobre:
-
-- cadeia de ataque de ransomware e keylogger;
-- backup 3-2-1, atualizações, EDR, menor privilégio, segmentação e proteção de RDP;
-- detecção de keyloggers, controle de saída (egress), MFA e gerenciadores de senha;
-- sandboxing e análise segura;
-- conscientização do usuário;
-- mapeamento das técnicas no **MITRE ATT&CK**;
-- checklist rápido de defesa.
-
-Resumo em uma frase: **backup offline + atualização + EDR + menor privilégio + firewall de saída + conscientização** cobrem a maior parte do risco.
-
-## 🖼️ Capturas de tela
-
-Sugestão de registros para a pasta `images/`:
-
-| Arquivo | Conteúdo |
-|---|---|
-| `01-ransomware-antes.png` | pasta `testefiles` antes da execução |
-| `02-ransomware-execucao.png` | saída do `ransomware.py` |
-| `03-ransomware-nota.png` | conteúdo do `LEIA_ISSO.txt` |
-| `04-ransomware-restaurado.png` | saída do `ransomware.py --decrypt` |
-
-> As capturas do keylogger ficam em `../KEYLLOGER-teste/images/`.
-
-## 🧪 Resultados dos testes
-
-| Teste | Resultado |
-|---|---|
-| Criptografia dos 5 arquivos de teste (4 amostras + `senhas.txt`) | ✅ |
-| Criação da nota de resgate | ✅ |
-| Descriptografia e restauração dos nomes originais | ✅ 5/5 |
-| Remoção da nota após a restauração | ✅ |
-
-> Execute o script na sua máquina e adicione suas próprias capturas de tela em `images/`.
-
-## 🚀 Publicando no GitHub
-
-O repositório já está inicializado e com commit na branch `main`. Falta apenas apontar o remoto e enviar:
-
-```bash
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPO.git
-git push -u origin main
-```
-
-O `.gitignore` já exclui a chave local (`key.key`) e os artefatos `.enc`, mantendo o repositório limpo e seguro.
 
 ## ⚖️ Ética e legalidade
 

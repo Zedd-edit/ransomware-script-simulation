@@ -48,20 +48,8 @@ BANNER = """
 
 MENSAGEM_RESGATE = """\
 =============================================================
-   SEUS ARQUIVOS FORAM CRIPTOGRAFADOS (SIMULACAO EDUCACIONAL)
+   SEUS ARQUIVOS FORAM CRIPTOGRAFADOS !!!
 =============================================================
-
-Esta e uma simulacao. Nenhum resgate real e exigido e nenhum
-dado saiu da sua maquina.
-
-O que aconteceu:
-  Os arquivos da pasta testefiles/ foram cifrados com AES
-  (Fernet) e receberam a extensao .enc.
-
-Em um ataque real, esta nota normalmente teria:
-  - valor de resgate e carteira de criptomoedas;
-  - prazo para pagamento;
-  - ameacas de vazamento ou destruicao dos dados.
 
 Como restaurar neste exercicio:
   python ransomware.py --decrypt
