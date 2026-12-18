@@ -1,0 +1,13 @@
+RELATORIO DE TESTES - ARQUIVO FICTICIO
+=====================================
+
+Data: 2026-12-18
+Responsavel: Equipe de Laboratorio
+
+Este arquivo existe apenas para ser criptografado na simulacao
+de ransomware do projeto.
+
+Resultados:
+- Teste 01: OK
+- Teste 02: OK
+- Teste 03: pendente

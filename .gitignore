@@ -1,0 +1,19 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Artefatos da simulacao (nao versionar)
+key.key
+logs/
+testefiles/*.enc
+testefiles/**/*.enc
+testefiles/LEIA_ISSO.txt
+
+# Editores
+.vscode/
+.idea/
