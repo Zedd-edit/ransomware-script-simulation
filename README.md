@@ -1,8 +1,3 @@
-# Simulação de Ransomware em Python (com reflexão sobre defesa)
-
-> ⚠️ **Projeto exclusivamente educacional.**
-> Os scripts deste repositório foram criados para um desafio de cibersegurança e rodam apenas em ambiente controlado, sobre arquivos de teste. Não há persistência, propagação, ofuscação, evasão ou envio de dados pela rede. **Usar estas técnicas contra sistemas de terceiros é crime** (no Brasil, entre outras normas, a Lei nº 12.737/2012). O objetivo é entender o ataque para construir defesas melhores.
-
 ## 📌 Sobre o projeto
 
 Este repositório reúne a parte de **ransomware simulado** e a **reflexão sobre defesa** de um desafio prático de cibersegurança. A parte de keylogger foi separada em um projeto próprio, na pasta irmã `KEYLLOGER-teste` (adicione aqui o link do repositório quando publicar).
@@ -21,23 +16,7 @@ Este repositório reúne a parte de **ransomware simulado** e a **reflexão sobr
 - Refletir sobre estratégias de defesa e prevenção contra malwares;
 - Documentar os experimentos e utilizar o GitHub como portfólio técnico.
 
-## 🗂️ Estrutura do repositório
 
-```text
-.
-├── ransomware.py          # criptografa e descriptografa os arquivos de teste
-├── testefiles/            # sandbox do exercício
-│   ├── senhas.txt
-│   └── arquivosconfidenciais/
-│       ├── anotacoes.md
-│       ├── clientes.csv
-│       ├── dados.json
-│       └── relatorio.txt
-├── docs/
-│   └── defesa.md          # prevenção, detecção e resposta
-├── images/                # capturas de tela
-├── requirements.txt
-└── README.md
 ```
 
 ## ✅ Pré-requisitos
@@ -55,17 +34,6 @@ Windows (PowerShell):
 .venv\Scripts\Activate.ps1
 ```
 
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-```bash
-pip install -r requirements.txt
-```
-
-## 🔐 Ransomware simulado
 
 ### Como funciona
 
@@ -120,14 +88,6 @@ python ransomware.py --decrypt
 [+] 5 de 5 arquivo(s) restaurado(s).
 ```
 
-
-
-## ⚖️ Ética e legalidade
-
-- Execute apenas em máquinas próprias ou com autorização formal;
-- Não adapte estes scripts para atingir terceiros;
-- Ransomware e keylogger reais são crime; o conhecimento aqui é defensivo;
-- Se você encontrar um malware real, não execute: isole, reporte e preserve evidências.
 
 ## 📚 Referências
 
